@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paragon Footwear | Everyday Comfort</title>
+    <meta
+      name="description"
+      content="Paragon Footwear delivers durable, stylish, affordable footwear for men, women, kids, and everyday wear. Shop new arrivals and discover everyday comfort."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#B91C1C',
+              accent: '#F59E0B',
+              green: '#166534',
+              ink: '#1E293B',
+              mist: '#F8FAFC',
+              warm: '#FFF7E6'
+            },
+            boxShadow: {
+              soft: '0 20px 45px -20px rgba(15, 23, 42, 0.35)',
+              hero: '0 18px 50px rgba(211, 47, 47, 0.18)'
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif']
+            }
+          }
+        }
+      };
+    </script>
+    <style>
+      html { scroll-behavior: smooth; }
+      body {
+        font-family: 'Inter', sans-serif;
+        background: #f8fafc;
+      }
+      .hero-glow {
+        background: radial-gradient(circle at top left, rgba(245, 158, 11, 0.18), transparent 35%),
+          radial-gradient(circle at bottom right, rgba(185, 28, 28, 0.18), transparent 30%);
+      }
+
+      .tricolor-ring {
+        background: linear-gradient(135deg, #f59e0b 0%, #f59e0b 33%, #ffffff 33%, #ffffff 66%, #166534 66%, #166534 100%);
+      }
+      .product-card:hover img { transform: scale(1.06); }
+      .nav-blur {
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        background: rgba(248, 250, 252, 0.78);
+      }
+      .filter-btn.active { box-shadow: 0 10px 25px -10px rgba(211, 47, 47, 0.7); }
+      .product-card { transition: transform 0.2s ease, opacity 0.2s ease; }
+      .product-card.hidden { display: none; }
+    </style>
+  </head>
+  <body class="text-slate-800 antialiased">
+    <header class="sticky top-0 z-50 transition-all duration-300" id="site-header">
+      <nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mt-4 rounded-full border border-slate-200/80 bg-white/80 px-4 py-3 shadow-soft nav-blur transition-all duration-300">
+          <div class="flex items-center justify-between gap-4">
+            <a href="#" class="flex items-center gap-3" aria-label="Paragon Footwear home">
+              <div class="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-primary shadow-lg shadow-red-200">
+                <div class="absolute inset-1 rounded-full border-2 border-white/80"></div>
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400&q=80" alt="Office shoe logo" class="relative h-full w-full object-cover" />
+              </div>
+              <div>
+                <p class="text-lg font-extrabold tracking-tight text-ink">Paragon</p>
+                <p class="-mt-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-500">Footwear</p>
+              </div>
+            </a>
+
+            <div class="hidden items-center gap-8 lg:flex">
+              <a href="#men" class="text-sm font-medium text-slate-600 transition hover:text-primary">Men</a>
+              <a href="#women" class="text-sm font-medium text-slate-600 transition hover:text-primary">Women</a>
+              <a href="#kids" class="text-sm font-medium text-slate-600 transition hover:text-primary">Kids</a>
+              <a href="#daily-wear" class="text-sm font-medium text-slate-600 transition hover:text-primary">Daily Wear</a>
+              <a href="#new-arrivals" class="text-sm font-medium text-slate-600 transition hover:text-primary">New Arrivals</a>
+            </div>
+
+            <div class="hidden flex-1 max-w-md items-center lg:flex">
+              <div class="relative w-full">
+                <span class="pointer-events-none absolute inset-y-0 left-4 flex items-center text-slate-400"><i class="fa-solid fa-magnifying-glass"></i></span>
+                <input type="search" placeholder="Search styles, brands, comfort" class="w-full rounded-full border border-slate-200 bg-slate-50 px-12 py-2.5 text-sm text-slate-700 outline-none transition focus:border-primary focus:ring-2 focus:ring-red-100" />
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <button class="hidden rounded-full border border-slate-200 bg-white p-2.5 text-slate-600 transition hover:border-primary hover:text-primary sm:inline-flex" aria-label="Wishlist"><i class="fa-regular fa-heart"></i></button>
+              <button class="relative hidden rounded-full border border-slate-200 bg-white p-2.5 text-slate-600 transition hover:border-primary hover:text-primary sm:inline-flex" aria-label="Cart"><i class="fa-solid fa-bag-shopping"></i><span class="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">2</span></button>
+              <a href="#shop" class="inline-flex items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-red-200 transition hover:-translate-y-0.5 hover:bg-red-600">Shop Now</a>
+              <button id="mobile-menu-button" class="inline-flex items-center rounded-full border border-slate-200 bg-white p-2.5 text-slate-700 lg:hidden" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+            </div>
+          </div>
+
+          <div id="mobile-menu" class="hidden border-t border-slate-200 pt-4 lg:hidden">
+            <div class="flex flex-col gap-3 pb-2">
+              <a href="#men" class="text-sm font-medium text-slate-600">Men</a>
+              <a href="#women" class="text-sm font-medium text-slate-600">Women</a>
+              <a href="#kids" class="text-sm font-medium text-slate-600">Kids</a>
+              <a href="#daily-wear" class="text-sm font-medium text-slate-600">Daily Wear</a>
+              <a href="#new-arrivals" class="text-sm font-medium text-slate-600">New Arrivals</a>
+              <div class="relative pt-2"><input type="search" placeholder="Search styles" class="w-full rounded-full border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm outline-none" /></div>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero-glow relative overflow-hidden">
+        <div class="mx-auto max-w-7xl px-4 pb-14 pt-10 sm:px-6 lg:px-8 lg:pb-20 lg:pt-16">
+          <div class="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
+            <div>
+              <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+                <span class="inline-block h-2 w-2 rounded-full bg-accent"></span>
+                Made for Indian families
+              </div>
+
+              <h1 class="max-w-xl text-4xl font-black leading-tight tracking-[-0.06em] text-ink sm:text-5xl lg:text-6xl">
+                Step into Comfort &amp; Indian-Style Durability.
+              </h1>
+
+              <p class="mt-6 max-w-xl text-lg leading-8 text-slate-600">
+                Affordable everyday style for the whole family—designed for Indian streets, offices, family outings, and festive moments with lasting comfort and lasting value.
+              </p>
+
+              <div class="mt-6 flex flex-wrap gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-slate-600">
+                <span class="rounded-full border border-slate-200 bg-white px-3 py-2">Style</span>
+                <span class="rounded-full border border-slate-200 bg-white px-3 py-2">Durability</span>
+                <span class="rounded-full border border-slate-200 bg-white px-3 py-2">Comfort</span>
+                <span class="rounded-full border border-slate-200 bg-white px-3 py-2">Pan-India Delivery</span>
+              </div>
+
+              <div class="mt-8 flex flex-col gap-4 sm:flex-row">
+                <a href="#shop" class="inline-flex items-center justify-center rounded-full bg-primary px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-red-200 transition hover:-translate-y-0.5 hover:bg-red-600">Explore Collection</a>
+                <a href="#store" class="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-7 py-3.5 text-base font-semibold text-ink transition hover:border-slate-300 hover:bg-slate-50">Find a Store</a>
+              </div>
+
+              <div class="mt-10 flex flex-wrap items-center gap-6 sm:gap-10">
+                <div>
+                  <p class="text-3xl font-black text-ink">200k+</p>
+                  <p class="text-sm text-slate-500">happy customers</p>
+                </div>
+                <div>
+                  <p class="text-3xl font-black text-ink">4.9/5</p>
+                  <p class="text-sm text-slate-500">average rating</p>
+                </div>
+                <div>
+                  <p class="text-3xl font-black text-ink">48h</p>
+                  <p class="text-sm text-slate-500">fast dispatch</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="relative">
+              <div class="absolute -left-12 top-6 h-40 w-40 rounded-full bg-accent/30 blur-3xl"></div>
+              <div class="absolute -right-10 bottom-8 h-44 w-44 rounded-full bg-primary/20 blur-3xl"></div>
+
+              <div class="relative mx-auto max-w-md rounded-[2rem] border border-slate-200 bg-white p-4 shadow-hero">
+              <div class="absolute -right-4 -top-4 z-20 flex h-14 w-14 items-center justify-center rounded-full border-4 border-white bg-white shadow-lg tricolor-ring">
+                <span class="flex h-9 w-9 items-center justify-center rounded-full bg-white text-xl font-black text-primary">P</span>
+                </div>
+              <div class="overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-slate-100 via-white to-red-50">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80" alt="Featured Paragon footwear" class="h-[540px] w-full object-cover" />
+              </div>
+              <div class="absolute -left-4 bottom-10 rounded-2xl border border-slate-200 bg-white p-4 shadow-soft">
+                  <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Best Seller</p>
+                  <div class="mt-2 flex items-center gap-3">
+                    <div>
+                      <p class="text-lg font-bold text-ink">Stride Pro X</p>
+                      <p class="text-sm text-slate-500">Everyday comfort</p>
+                    </div>
+                    <div class="rounded-full bg-accent px-2 py-1 text-sm font-bold text-ink">₹1,999</div>
+                  </div>
+                </div>
+                <div class="absolute -right-3 top-10 rounded-2xl bg-ink px-4 py-3 text-white shadow-soft">
+                  <p class="text-[10px] uppercase tracking-[0.2em] text-slate-300">Limited offer</p>
+                  <p class="mt-1 text-2xl font-black">30% OFF</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8" id="story">
+        <div class="grid gap-8 md:grid-cols-3">
+          <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
+            <div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-red-50 text-primary"><i class="fa-solid fa-shoe-prints"></i></div>
+            <h3 class="text-xl font-bold text-ink">Style That Stays</h3>
+            <p class="mt-3 text-slate-600">Modern silhouettes inspired by trendsetters and designed for everyday movement.</p>
+          </div>
+          <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
+            <div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50 text-accent"><i class="fa-solid fa-bolt"></i></div>
+            <h3 class="text-xl font-bold text-ink">Built for Durability</h3>
+            <p class="mt-3 text-slate-600">Premium outsoles, resilient materials, and craftsmanship that stands up to daily wear.</p>
+          </div>
+          <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
+            <div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-700"><i class="fa-solid fa-check"></i></div>
+            <h3 class="text-xl font-bold text-ink">Comfort Every Day</h3>
+            <p class="mt-3 text-slate-600">Cushioned comfort and better support designed for long walks, commutes, and daily hustle.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-ink py-16 text-white" id="categories">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p class="text-sm font-semibold uppercase tracking-[0.22em] text-accent">Shop by collection</p>
+              <h2 class="mt-2 text-3xl font-black tracking-[-0.05em] sm:text-4xl">Find your perfect pair</h2>
+            </div>
+            <a href="#shop" class="inline-flex items-center gap-2 text-sm font-semibold text-accent">Browse all styles <span aria-hidden="true">→</span></a>
+          </div>
+
+          <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-6">
+            <div class="group overflow-hidden rounded-[2rem] border border-slate-700 bg-slate-900">
+              <div class="overflow-hidden"><img src="https://images.unsplash.com/photo-1543508282-6319a3e2621f?auto=format&fit=crop&w=800&q=80" alt="Men's Casual collection" class="h-72 w-full object-cover transition duration-500 group-hover:scale-105" /></div>
+              <div class="p-6"><p class="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Men</p><h3 class="mt-2 text-2xl font-bold">Men's Casual</h3><p class="mt-2 text-slate-300">Strong, refined, and ready for everyday wear.</p></div>
+            </div>
+
+            <div class="group overflow-hidden rounded-[2rem] border border-slate-700 bg-slate-900">
+              <div class="overflow-hidden"><img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=80" alt="Women's Ethnic/Formal collection" class="h-72 w-full object-cover transition duration-500 group-hover:scale-105" /></div>
+              <div class="p-6"><p class="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Women</p><h3 class="mt-2 text-2xl font-bold">Women's Ethnic / Formal</h3><p class="mt-2 text-slate-300">Perfect balance of style, comfort, and confidence.</p></div>
+            </div>
+
+            <div class="group overflow-hidden rounded-[2rem] border border-slate-700 bg-slate-900">
+              <div class="overflow-hidden"><img src="https://images.unsplash.com/photo-1511556820780-d912e42b4980?auto=format&fit=crop&w=800&q=80" alt="School buckle shoes for kids collection" class="h-72 w-full object-cover transition duration-500 group-hover:scale-105" /></div>
+              <div class="p-6"><p class="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Kids</p><h3 class="mt-2 text-2xl font-bold">School Shoes</h3><p class="mt-2 text-slate-300">Comfort-first school styles with durable support and easy fit for everyday campus wear.</p></div>
+            </div>
+
+            <div class="group overflow-hidden rounded-[2rem] border border-slate-700 bg-slate-900">
+              <div class="overflow-hidden"><img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=800&q=80" alt="Paragon Sole-Slick / Everyday Flip-flops collection" class="h-72 w-full object-cover transition duration-500 group-hover:scale-105" /></div>
+              <div class="p-6"><p class="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Daily Wear</p><h3 class="mt-2 text-2xl font-bold">Paragon Sole-Slick / Everyday Flip-flops</h3><p class="mt-2 text-slate-300">From errands to beach days, comfort is built in.</p></div>
+            </div>
+
+            <div class="group overflow-hidden rounded-[2rem] border border-slate-700 bg-slate-900">
+              <div class="overflow-hidden"><img src="https://images.unsplash.com/photo-1607522370275-f14206abe5d3?auto=format&fit=crop&w=800&q=80" alt="Slippers collection" class="h-72 w-full object-cover transition duration-500 group-hover:scale-105" /></div>
+              <div class="p-6"><p class="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Slippers</p><h3 class="mt-2 text-2xl font-bold">Cozy Slip</h3><p class="mt-2 text-slate-300">Soft, cushioned picks for home and quick outings.</p></div>
+            </div>
+
+            <div class="group overflow-hidden rounded-[2rem] border border-slate-700 bg-slate-900">
+              <div class="overflow-hidden"><img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=800&q=80" alt="Party wear footwear collection" class="h-72 w-full object-cover transition duration-500 group-hover:scale-105" /></div>
+              <div class="p-6"><p class="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Party Wear</p><h3 class="mt-2 text-2xl font-bold">Glam Steps</h3><p class="mt-2 text-slate-300">Elegant, statement footwear that finishes the look.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-gradient-to-r from-[#f59e0b] via-[#fef3c7] to-[#166534] py-12">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col gap-5 rounded-[2rem] border border-amber-200 bg-white/80 px-6 py-8 shadow-soft backdrop-blur-sm md:flex-row md:items-center md:justify-between">
+            <div>
+              <p class="text-sm font-semibold uppercase tracking-[0.22em] text-primary">Festive Offer</p>
+              <h3 class="mt-2 text-3xl font-black tracking-[-0.05em] text-ink">Up to 50% off on festive picks</h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="rounded-full bg-amber-100 px-4 py-2 text-sm font-bold text-ink">Use code: FESTIVE50</span>
+              <a href="#shop" class="inline-flex items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white transition hover:bg-red-600">Shop Festive Deals</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8" id="shop">
+        <div class="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-[0.22em] text-primary">New arrivals</p>
+            <h2 class="mt-2 text-3xl font-black tracking-[-0.05em] text-ink sm:text-4xl">Best sellers</h2>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" class="filter-btn active rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white transition" data-filter="all">All</button>
+            <button type="button" class="filter-btn rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-600 transition hover:border-primary hover:text-primary" data-filter="men">Men</button>
+            <button type="button" class="filter-btn rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-600 transition hover:border-primary hover:text-primary" data-filter="women">Women</button>
+            <button type="button" class="filter-btn rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-600 transition hover:border-primary hover:text-primary" data-filter="trending">Trending</button>
+          </div>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-6">
+          <article class="product-card group overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-soft" data-category="men">
+            <div class="relative overflow-hidden"><img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=800&q=80" alt="Cinder Runner sneakers" class="h-72 w-full object-cover transition duration-500" /><button class="absolute right-4 top-4 rounded-full bg-white/90 p-2 text-slate-600 shadow-sm transition hover:text-primary" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button></div>
+            <div class="p-5">
+              <div class="flex items-start justify-between gap-4"><div><p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Men</p><h3 class="mt-2 text-xl font-bold text-ink">Cinder Runner</h3></div><span class="rounded-full bg-amber-50 px-2.5 py-1 text-sm font-bold text-primary">₹1,799</span></div>
+              <div class="mt-4 flex items-center justify-between"><div class="flex items-center gap-1 text-accent"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><button class="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-red-600">Add to Cart</button></div>
+            </div>
+          </article>
+
+          <article class="product-card group overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-soft" data-category="women">
+            <div class="relative overflow-hidden"><img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=800&q=80" alt="Summit Classic leather shoes" class="h-72 w-full object-cover transition duration-500" /><button class="absolute right-4 top-4 rounded-full bg-white/90 p-2 text-slate-600 shadow-sm transition hover:text-primary" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button></div>
+            <div class="p-5">
+              <div class="flex items-start justify-between gap-4"><div><p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Women</p><h3 class="mt-2 text-xl font-bold text-ink">Summit Classic</h3></div><span class="rounded-full bg-amber-50 px-2.5 py-1 text-sm font-bold text-primary">₹2,399</span></div>
+              <div class="mt-4 flex items-center justify-between"><div class="flex items-center gap-1 text-accent"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><button class="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-red-600">Add to Cart</button></div>
+            </div>
+          </article>
+
+          <article class="product-card group overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-soft" data-category="trending">
+            <div class="relative overflow-hidden"><img src="https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=800&q=80" alt="Luna Slip shoes" class="h-72 w-full object-cover transition duration-500" /><button class="absolute right-4 top-4 rounded-full bg-white/90 p-2 text-slate-600 shadow-sm transition hover:text-primary" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button></div>
+            <div class="p-5">
+              <div class="flex items-start justify-between gap-4"><div><p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Trending</p><h3 class="mt-2 text-xl font-bold text-ink">Luna Slip</h3></div><span class="rounded-full bg-amber-50 px-2.5 py-1 text-sm font-bold text-primary">₹1,599</span></div>
+              <div class="mt-4 flex items-center justify-between"><div class="flex items-center gap-1 text-accent"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><button class="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-red-600">Add to Cart</button></div>
+            </div>
+          </article>
+
+          <article class="product-card group overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-soft" data-category="men">
+            <div class="relative overflow-hidden"><img src="https://images.unsplash.com/photo-1607522370275-f14206abe5d3?auto=format&fit=crop&w=800&q=80" alt="Trailblazer outdoor sneakers" class="h-72 w-full object-cover transition duration-500" /><button class="absolute right-4 top-4 rounded-full bg-white/90 p-2 text-slate-600 shadow-sm transition hover:text-primary" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button></div>
+            <div class="p-5">
+              <div class="flex items-start justify-between gap-4"><div><p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Men</p><h3 class="mt-2 text-xl font-bold text-ink">Trailblazer</h3></div><span class="rounded-full bg-amber-50 px-2.5 py-1 text-sm font-bold text-primary">₹2,599</span></div>
+              <div class="mt-4 flex items-center justify-between"><div class="flex items-center gap-1 text-accent"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><button class="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-red-600">Add to Cart</button></div>
+            </div>
+          </article>
+
+          <article class="product-card group overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-soft" data-category="women">
+            <div class="relative overflow-hidden"><img src="https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=800&q=80" alt="Velvet Beach Sandals" class="h-72 w-full object-cover transition duration-500" /><button class="absolute right-4 top-4 rounded-full bg-white/90 p-2 text-slate-600 shadow-sm transition hover:text-primary" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button></div>
+            <div class="p-5">
+              <div class="flex items-start justify-between gap-4"><div><p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Sandals</p><h3 class="mt-2 text-xl font-bold text-ink">Velvet Beach</h3></div><span class="rounded-full bg-amber-50 px-2.5 py-1 text-sm font-bold text-primary">₹1,199</span></div>
+              <div class="mt-4 flex items-center justify-between"><div class="flex items-center gap-1 text-accent"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div><button class="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-red-600">Add to Cart</button></div>
+            </div>
+          </article>
+
+          <article class="product-card group overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-soft" data-category="women">
+            <div class="relative overflow-hidden"><img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=80" alt="Heels for Women" class="h-72 w-full object-cover transition duration-500" /><button class="absolute right-4 top-4 rounded-full bg-white/90 p-2 text-slate-600 shadow-sm transition hover:text-primary" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button></div>
+            <div class="p-5">
+              <div class="flex items-start justify-between gap-4"><div><p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Women</p><h3 class="mt-2 text-xl font-bold text-ink">Satin Heels</h3></div><span class="rounded-full bg-amber-50 px-2.5 py-1 text-sm font-bold text-primary">₹1,999</span></div>
+              <div class="mt-4 flex items-center justify-between"><div class="flex items-center gap-1 text-accent"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><button class="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-red-600">Add to Cart</button></div>
+            </div>
+          </article>
+
+          <article class="product-card group overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-soft" data-category="trending">
+            <div class="relative overflow-hidden"><img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=80" alt="Nova Party Heels" class="h-72 w-full object-cover transition duration-500" /><button class="absolute right-4 top-4 rounded-full bg-white/90 p-2 text-slate-600 shadow-sm transition hover:text-primary" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button></div>
+            <div class="p-5">
+              <div class="flex items-start justify-between gap-4"><div><p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Party Wear</p><h3 class="mt-2 text-xl font-bold text-ink">Nova Heels</h3></div><span class="rounded-full bg-amber-50 px-2.5 py-1 text-sm font-bold text-primary">₹1,999</span></div>
+              <div class="mt-4 flex items-center justify-between"><div class="flex items-center gap-1 text-accent"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><button class="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-red-600">Add to Cart</button></div>
+            </div>
+          </article>
+
+          <article class="product-card group overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-soft" data-category="trending">
+            <div class="relative overflow-hidden"><img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=800&q=80" alt="Cozy Slip slippers" class="h-72 w-full object-cover transition duration-500" /><button class="absolute right-4 top-4 rounded-full bg-white/90 p-2 text-slate-600 shadow-sm transition hover:text-primary" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button></div>
+            <div class="p-5">
+              <div class="flex items-start justify-between gap-4"><div><p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Slippers</p><h3 class="mt-2 text-xl font-bold text-ink">Cozy Slip</h3></div><span class="rounded-full bg-amber-50 px-2.5 py-1 text-sm font-bold text-primary">₹799</span></div>
+              <div class="mt-4 flex items-center justify-between"><div class="flex items-center gap-1 text-accent"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div><button class="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-red-600">Add to Cart</button></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="bg-slate-100 py-16">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="mb-10 text-center"><p class="text-sm font-semibold uppercase tracking-[0.22em] text-primary">Why Paragon</p><h2 class="mt-2 text-3xl font-black tracking-[-0.05em] text-ink sm:text-4xl">Built to handle real life</h2></div>
+          <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+            <div class="rounded-[2rem] bg-white p-6 shadow-soft"><div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-red-50 text-primary text-xl"><i class="fa-solid fa-shield-heart"></i></div><h3 class="text-xl font-bold text-ink">Extreme Durability</h3><p class="mt-3 text-slate-600">Advanced materials and reinforced soles that stay strong across daily wear and rough use.</p></div>
+            <div class="rounded-[2rem] bg-white p-6 shadow-soft"><div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50 text-accent text-xl"><i class="fa-solid fa-cloud"></i></div><h3 class="text-xl font-bold text-ink">All-Day Cushion Comfort</h3><p class="mt-3 text-slate-600">Responsive cushioning that keeps your stride light from morning commute to late evening.</p></div>
+            <div class="rounded-[2rem] bg-white p-6 shadow-soft"><div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-ink text-xl"><i class="fa-solid fa-wallet"></i></div><h3 class="text-xl font-bold text-ink">Value for Money</h3><p class="mt-3 text-slate-600">Premium features, smart pricing, and dependable quality that makes every purchase feel worthwhile.</p></div>
+            <div class="rounded-[2rem] bg-white p-6 shadow-soft"><div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-red-50 text-primary text-xl"><i class="fa-solid fa-truck-fast"></i></div><h3 class="text-xl font-bold text-ink">Pan-India Delivery</h3><p class="mt-3 text-slate-600">Fast dispatch and dependable nationwide delivery so style reaches you wherever you are.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div class="mb-10 text-center"><p class="text-sm font-semibold uppercase tracking-[0.22em] text-primary">Testimonials</p><h2 class="mt-2 text-3xl font-black tracking-[-0.05em] text-ink sm:text-4xl">Loved by every step-taker</h2></div>
+        <div class="grid gap-6 lg:grid-cols-3">
+          <blockquote class="rounded-[2rem] border border-slate-200 bg-white p-7 shadow-soft"><div class="mb-4 flex items-center gap-1 text-accent"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="text-lg leading-8 text-slate-600">“The comfort is unreal. I wear my Paragon pair for work, travel, and evening walks, and they still feel fresh and supportive.”</p><div class="mt-6 flex items-center gap-4"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80" alt="Customer portrait" class="h-12 w-12 rounded-full object-cover" /><div><p class="font-bold text-ink">Aisha R.</p><p class="text-sm text-slate-500">Marketing Lead</p></div></div></blockquote>
+          <blockquote class="rounded-[2rem] border border-slate-200 bg-white p-7 shadow-soft"><div class="mb-4 flex items-center gap-1 text-accent"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="text-lg leading-8 text-slate-600">“I bought a pair for my whole family. The quality feels premium, but the pricing is surprisingly accessible. Totally worth it.”</p><div class="mt-6 flex items-center gap-4"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80" alt="Customer portrait" class="h-12 w-12 rounded-full object-cover" /><div><p class="font-bold text-ink">Rahul M.</p><p class="text-sm text-slate-500">Product Consultant</p></div></div></blockquote>
+          <blockquote class="rounded-[2rem] border border-slate-200 bg-white p-7 shadow-soft"><div class="mb-4 flex items-center gap-1 text-accent"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><p class="text-lg leading-8 text-slate-600">“The design looks polished, and the sole support is excellent for long walking days. My new favorite everyday pair.”</p><div class="mt-6 flex items-center gap-4"><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=200&q=80" alt="Customer portrait" class="h-12 w-12 rounded-full object-cover" /><div><p class="font-bold text-ink">Meera S.</p><p class="text-sm text-slate-500">Creative Director</p></div></div></blockquote>
+        </div>
+      </section>
+
+      <section class="bg-gradient-to-r from-primary to-red-700 py-16 text-white" id="store">
+        <div class="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
+          <p class="text-sm font-semibold uppercase tracking-[0.24em] text-red-100">Limited time</p>
+          <h2 class="mt-3 text-3xl font-black tracking-[-0.05em] sm:text-5xl">Step into comfort &amp; unmatched durability.</h2>
+          <p class="mx-auto mt-5 max-w-2xl text-lg text-red-50">Enjoy free shipping, easy returns, and exclusive offers crafted for your everyday routine.</p>
+          <div class="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
+            <a href="#shop" class="inline-flex items-center justify-center rounded-full bg-accent px-7 py-3.5 text-base font-semibold text-ink shadow-lg shadow-yellow-200/40 transition hover:-translate-y-0.5">Explore Collection</a>
+            <a href="#" class="inline-flex items-center justify-center rounded-full border border-white/40 bg-white/5 px-7 py-3.5 text-base font-semibold text-white transition hover:bg-white/10">Find a Store</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-slate-950 text-slate-300">
+      <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div class="grid gap-8 lg:grid-cols-[1.2fr_0.75fr_0.75fr_1.1fr]">
+          <div>
+            <div class="flex items-center gap-3">
+              <div class="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-primary shadow-lg shadow-red-200">
+                <div class="absolute inset-1 rounded-full border-2 border-white/80"></div>
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400&q=80" alt="Office shoe logo" class="relative h-full w-full object-cover" />
+              </div>
+              <div>
+                <p class="text-lg font-extrabold tracking-tight text-white">Paragon</p>
+                <p class="-mt-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-400">Footwear</p>
+              </div>
+            </div>
+            <p class="mt-5 max-w-md text-slate-400">Paragon Footwear creates durable, stylish, and comfortable shoes for everyday living—designed to keep pace with life without compromising quality.</p>
+            <div class="mt-6 flex items-center gap-4 text-lg text-slate-400">
+              <a href="#" aria-label="Instagram" class="transition hover:text-white"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#" aria-label="Facebook" class="transition hover:text-white"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" aria-label="X" class="transition hover:text-white"><i class="fa-brands fa-x-twitter"></i></a>
+              <a href="#" aria-label="YouTube" class="transition hover:text-white"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-sm font-semibold uppercase tracking-[0.2em] text-white">Quick Links</h3>
+            <ul class="mt-4 space-y-3 text-sm text-slate-400">
+              <li><a href="#" class="transition hover:text-white">About Us</a></li>
+              <li><a href="#" class="transition hover:text-white">Track Order</a></li>
+              <li><a href="#" class="transition hover:text-white">Store Locator</a></li>
+              <li><a href="#" class="transition hover:text-white">Customer Care</a></li>
+              <li><a href="#" class="transition hover:text-white">Returns</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="text-sm font-semibold uppercase tracking-[0.2em] text-white">Categories</h3>
+            <ul class="mt-4 space-y-3 text-sm text-slate-400">
+              <li><a href="#" class="transition hover:text-white">Men</a></li>
+              <li><a href="#" class="transition hover:text-white">Women</a></li>
+              <li><a href="#" class="transition hover:text-white">Kids</a></li>
+              <li><a href="#" class="transition hover:text-white">Daily Wear</a></li>
+              <li><a href="#" class="transition hover:text-white">New Arrivals</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="text-sm font-semibold uppercase tracking-[0.2em] text-white">Newsletter</h3>
+            <p class="mt-4 text-sm text-slate-400">Get exclusive offers, new arrivals, and style tips delivered to your inbox.</p>
+            <form class="mt-5 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+              <input type="email" placeholder="Your email address" class="w-full rounded-full border border-slate-700 bg-slate-900 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-primary focus:outline-none" />
+              <button type="submit" class="rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white transition hover:bg-red-600">Subscribe</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="mt-10 flex flex-col gap-4 border-t border-slate-800 pt-6 text-sm text-slate-400 md:flex-row md:items-center md:justify-between">
+          <p>© <span id="current-year">2026</span> Paragon Footwear. All rights reserved.</p>
+          <div class="flex items-center gap-5">
+            <a href="#" class="transition hover:text-white">Privacy</a>
+            <a href="#" class="transition hover:text-white">Terms</a>
+            <a href="#" class="transition hover:text-white">Support</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/all.min.js"></script>
+    <script>
+      const header = document.getElementById('site-header');
+      const mobileMenuButton = document.getElementById('mobile-menu-button');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const productCards = document.querySelectorAll('.product-card');
+
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 12) {
+          header.classList.add('shadow-lg', 'pt-2');
+        } else {
+          header.classList.remove('shadow-lg', 'pt-2');
+        }
+      });
+
+      mobileMenuButton.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      filterButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const filter = button.dataset.filter;
+          filterButtons.forEach((btn) => {
+            btn.classList.remove('active', 'bg-primary', 'text-white', 'border-primary');
+            btn.classList.add('border', 'border-slate-200', 'bg-white', 'text-slate-600');
+          });
+          button.classList.add('active', 'bg-primary', 'text-white', 'border-primary');
+          button.classList.remove('border-slate-200', 'bg-white', 'text-slate-600');
+          productCards.forEach((card) => {
+            const matches = filter === 'all' || card.dataset.category === filter;
+            card.classList.toggle('hidden', !matches);
+          });
+        });
+      });
+
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
